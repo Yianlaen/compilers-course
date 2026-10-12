@@ -1,0 +1,26 @@
+digraph Ex2ExpressionTree {
+    graph [rankdir=TB, ordering=out, bgcolor="white", pad=0.10,
+           nodesep=0.35, ranksep=0.25, splines=line];
+    node [shape=plaintext, fontname="Arial", fontsize=14,
+          margin=0.02, width=0.20, height=0.20];
+    edge [arrowhead=none, color="black"];
+
+    root [label="*"];
+    union [label="|"];
+    right [label="concat"];
+    prefix [label="concat"];
+    inner_star [label="*"];
+    left_one [label="1"];
+    first_zero [label="0"];
+    inner_one [label="1"];
+    last_zero [label="0"];
+
+    root -> union;
+    union -> left_one;
+    union -> right;
+    right -> prefix;
+    right -> last_zero;
+    prefix -> first_zero;
+    prefix -> inner_star;
+    inner_star -> inner_one;
+}

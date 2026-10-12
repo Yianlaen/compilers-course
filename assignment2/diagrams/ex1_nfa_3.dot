@@ -1,0 +1,34 @@
+digraph Ex1FinalNFA {
+    graph [rankdir=LR, bgcolor="white", pad=0.10, nodesep=0.50, ranksep=0.50];
+    node [shape=circle, fontname="Times-Roman", fontsize=14,
+          width=0.42, height=0.42, fixedsize=true, margin=0];
+    edge [fontname="Times-Italic", fontsize=14, arrowsize=0.75];
+
+    start [shape=point, style=invis, width=0.01, label=""];
+    10 [shape=doublecircle];
+    start -> 0 [label="start", fontname="Times-Roman"];
+
+    2 [group=upper];
+    3 [group=upper];
+    4 [group=lower];
+    5 [group=lower];
+    6 [group=lower];
+
+    { rank=same; 2; 4; }
+    { rank=same; 3; 6; }
+    0 -> 1 [label="ε"];
+    1 -> 2 [label="ε"];
+    1 -> 4 [label="ε"];
+    2 -> 3 [label="a"];
+    4 -> 5 [label="b"];
+    5 -> 6 [label="c"];
+    3 -> 7 [label="ε"];
+    6 -> 7 [label="ε"];
+    7 -> 1 [label="ε", constraint=false];
+    7 -> 8 [label="ε"];
+    0 -> 8 [label="ε", constraint=false];
+
+    // Concatenation merges the boundary states, as in the course slides.
+    8 -> 9 [label="a"];
+    9 -> 10 [label="b"];
+}

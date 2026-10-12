@@ -1,0 +1,28 @@
+digraph Ex1DFA {
+    graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.40, ranksep=0.55];
+    node [shape=circle, fontname="Times-Roman", fontsize=14, width=0.45, height=0.45];
+    edge [fontname="Times-Italic", fontsize=14, arrowsize=0.70];
+
+    start [shape=point, style=invis, width=0.01, label=""];
+    E [shape=doublecircle];
+    D [shape=circle];
+    start -> A [label="start", fontname="Times-Roman"];
+
+    { rank=same; B; C; }
+    { rank=same; E; F; }
+
+    A -> B [label="a"];
+    A -> C [label="b"];
+    A -> D [label="c"];
+    B -> B [label="a"];
+    B -> E [label="b"];
+    B -> D [label="c"];
+    C -> F [label="c"];
+    C -> D [label="a,b"];
+    E -> F [label="c"];
+    E -> D [label="a,b"];
+    F -> B [label="a"];
+    F -> C [label="b"];
+    F -> D [label="c"];
+    D -> D [label="a,b,c"];
+}

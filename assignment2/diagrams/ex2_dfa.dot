@@ -1,0 +1,25 @@
+digraph Exercise2DFA {
+    graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.40, ranksep=0.55];
+    node [shape=circle, fontname="Times-Roman", fontsize=14, width=0.45, height=0.45];
+    edge [fontname="Times-Italic", fontsize=14, arrowsize=0.70];
+
+    start [shape=point, style=invis, width=0.01, label=""];
+    A [shape=doublecircle];
+    C [shape=doublecircle];
+    D [shape=doublecircle];
+    start -> A [label="start", fontname="Times-Roman"];
+
+    { rank=same; B; C; }
+    { rank=same; D; E; }
+
+    A -> B [label="0"];
+    A -> C [label="1"];
+    B -> D [label="0"];
+    B -> E [label="1"];
+    C -> B [label="0"];
+    C -> C [label="1"];
+    D -> B [label="0"];
+    D -> C [label="1"];
+    E -> D [label="0"];
+    E -> E [label="1"];
+}

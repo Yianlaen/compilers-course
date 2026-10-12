@@ -1,0 +1,30 @@
+digraph Ex1ExpressionTree {
+    graph [rankdir=TB, ordering=out, bgcolor="white", pad=0.10,
+           nodesep=0.35, ranksep=0.25, splines=line];
+    node [shape=plaintext, fontname="Arial", fontsize=14,
+          margin=0.02, width=0.20, height=0.20];
+    edge [arrowhead=none, color="black"];
+
+    root [label="concat"];
+    star [label="*"];
+    union [label="|"];
+    bc [label="concat"];
+    suffix [label="concat"];
+
+    // Each occurrence of a symbol is a separate leaf.
+    a_choice [label="a"];
+    b_prefix [label="b"];
+    c_prefix [label="c"];
+    a_suffix [label="a"];
+    b_suffix [label="b"];
+
+    root -> star;
+    root -> suffix;
+    star -> union;
+    union -> a_choice;
+    union -> bc;
+    bc -> b_prefix;
+    bc -> c_prefix;
+    suffix -> a_suffix;
+    suffix -> b_suffix;
+}

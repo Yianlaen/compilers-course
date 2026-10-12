@@ -1,0 +1,31 @@
+digraph Ex2NFAStage4 {
+    graph [rankdir=LR, bgcolor="white", pad=0.10, nodesep=0.50, ranksep=0.50];
+    node [shape=circle, fontname="Times-Roman", fontsize=14,
+          width=0.42, height=0.42, fixedsize=true, margin=0];
+    edge [fontname="Times-Italic", fontsize=14, arrowsize=0.75];
+    start [shape=point, style=invis, width=0.01, label=""];
+    11 [shape=doublecircle];
+    start -> 0 [label="start", fontname="Times-Roman"];
+
+    0 -> 1 [label="ε"];
+    2 [group=upper];
+    3 [group=upper];
+    { rank=same; 2; 4; }
+    { rank=same; 3; 9; }
+    1 -> 2 [label="ε"];
+    1 -> 4 [label="ε"];
+    2 -> 3 [label="1"];
+    // Merge the literal-0 boundaries with the start/end of 1*.
+    4 -> 5 [label="0"];
+    5 -> 6 [label="ε"];
+    6 -> 7 [label="1"];
+    7 -> 6 [label="ε", constraint=false];
+    7 -> 8 [label="ε"];
+    5 -> 8 [label="ε", constraint=false];
+    8 -> 9 [label="0"];
+    3 -> 10 [label="ε"];
+    9 -> 10 [label="ε"];
+    10 -> 1 [label="ε", constraint=false];
+    10 -> 11 [label="ε"];
+    0 -> 11 [label="ε", constraint=false];
+}

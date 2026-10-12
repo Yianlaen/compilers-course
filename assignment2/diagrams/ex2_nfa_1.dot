@@ -1,0 +1,15 @@
+digraph Ex2NFAStage1 {
+    graph [rankdir=LR, bgcolor="white", pad=0.10, nodesep=0.50, ranksep=0.50];
+    node [shape=circle, fontname="Times-Roman", fontsize=14,
+          width=0.42, height=0.42, fixedsize=true, margin=0];
+    edge [fontname="Times-Italic", fontsize=14, arrowsize=0.75];
+    start [shape=point, style=invis, width=0.01, label=""];
+    8 [shape=doublecircle];
+    start -> 5 [label="start", fontname="Times-Roman"];
+
+    5 -> 6 [label="ε"];
+    6 -> 7 [label="1"];
+    7 -> 6 [label="ε", constraint=false];
+    7 -> 8 [label="ε"];
+    5 -> 8 [label="ε", constraint=false];
+}
