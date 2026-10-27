@@ -5,3 +5,9 @@ __pycache__/
 # Generated Graphviz diagrams and assignment PDF
 /assignment2/diagrams/*.png
 /assignment_2.pdf
+
+/lecture/
+
+# Generated Assignment 3 diagrams and PDF
+/assignment3/diagrams/*.png
+/assignment_3.pdf
