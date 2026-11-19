@@ -11,3 +11,6 @@ __pycache__/
 # Generated Assignment 3 diagrams and PDF
 /assignment3/diagrams/*.png
 /assignment_3.pdf
+
+# Generated Assignment 4 PDF
+/assignment_4.pdf
